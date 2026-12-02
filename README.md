@@ -1,56 +1,76 @@
-# Customer-Service-Ticket-System
-This system is optimized for persistence, bilingual accessibility, and administrative security
-Final Documentation: Customer Service Ticket System (CSTS)
-Version: 1.1.0 Release Date: 03/05/26
-
-Developer Note: This system is optimized for persistence, bilingual accessibility, and administrative security.(EVAD KEDO)
-
-1. System Initialization & Language Gate
-To ensure immediate accessibility, the system initiates with a Language Gate before displaying any other content.
-Startup Prompt: The user is asked to select a language: 1 for Swahili or 2 for English.
-Bilingual Implementation: All subsequent menus, category descriptions, and confirmation messages dynamically translate based on this initial choice.
-
-2. Main Menu Structure
-The core interface consists of five primary modules designed to handle all customer interactions and staff oversight:
-Create Support Ticket: The engine for generating traceable help requests.
-Please Rate Us: A 1–5 feedback loop for service quality assessment.
-Language Settings: Allows users to toggle language preferences mid-session.
-FAQs: Provides instant answers to common questions to reduce ticket volume.
-Administrator Access: A secure portal for staff to manage logs and system data.
-Exit Command: Entering 9 terminates the infinite loop and closes the program.
-
-3. Functional Modules
-Ticket Generation Logic
-Categorization: Users select a letter from A to G (e.g., A for Failed Transactions, B for Billing).
-Issue Capture: Users type a description which is stored as a string.
-ID Formatting: The system generates a unique ID: [Letter]-[0001]-[03/05/26].
-File Persistence: Every ticket is saved to tickets.txt using Append Mode ("a"), ensuring new data never overwrites previous records.
-Rating System
-Scale: 1 (Very Poor) to 5 (Excellent).
-Response: Triggers a "Thank you for your feedback!" message.
-
-4. Security & Administration
-The system protects sensitive logs via hardcoded credential validation.
-Username: admin.
-Password: 1234.
-Access: Only successful logins can view the contents of the tickets.txt database.
-
-5. Future Scalability...
-The system is designed to allow for additional automated logging and audit trails in future updates.
-
-     Technical Architecture Summary
-
-
-a) Persistence Permanent storage in tickets.txt via fprintf
-
-b) Protection Append mode ensures existing data remains safe
-
-c) Logic Gate Language selection happens before the Main Menu loop
-
-d) Input Safety Buffer clearing prevents crashes from non-numeric input
-
-e) Exit Code9 breaks the while(1) loop for a clean shutdown
+# Customer Service Ticket System (CSTS)
+<img width="440" height="288" alt="image" src="https://github.com/user-attachments/assets/e3da3736-df21-4dd6-babd-6ddd8fcc8f6c" />
+<img width="440" height="288" alt="image" src="https://github.com/user-attachments/assets/5cce05f6-0262-4f5e-97d5-16ede5149154" />
 
 
 
 
+## 1. System Overview
+The Customer Service Ticket System (CSTS) is a bilingual customer support application designed to record, manage, and track customer issues. It supports English and Swahili, file-based data storage, customer feedback, and restricted administrator access.
+
+## 2. System Initialization
+The application begins with a language selection prompt:
+- `1` – Swahili
+- `2` – English
+
+The selected language applies to all menus, instructions, and system messages. Users can change languages during a session.
+
+## 3. Main Menu
+
+| Option | Function |
+|---|---|
+| 1 | Create Support Ticket |
+| 2 | Rate Our Service |
+| 3 | Language Settings |
+| 4 | FAQs |
+| 5 | Administrator Access |
+| 9 | Exit System |
+
+## 4. Core Functionalities
+
+**4.1 Ticket Generation**
+- Users select an issue category (A–G).
+- Enter a description of the problem.
+- The system generates a unique ticket ID.
+- Tickets are saved in `tickets.txt` using append mode (`"a"`).
+
+Example ID: `A-0001-03/05/26`
+
+**4.2 Customer Feedback**
+
+Users rate the service from 1 (Very Poor) to 5 (Excellent). A confirmation message is displayed after submission.
+
+**4.3 FAQs and Language Settings**
+
+Provides answers to common questions and allows users to switch between English and Swahili.
+
+**4.4 Administrator Access**
+
+Access to ticket records requires authentication.
+
+- Username: `admin`
+- Password: `1234`
+
+Successful login allows administrators to view stored tickets.
+
+## 5. Technical Architecture
+
+| Component | Implementation |
+|---|---|
+| Data Storage | `tickets.txt` |
+| File Writing | `fprintf()` |
+| File Mode | Append (`"a"`) |
+| Input Validation | Input checking and buffer clearing |
+| Authentication | Credential validation |
+| Program Control | `while(1)` and `break` |
+| Ticket Tracking | Sequential IDs and date formatting |
+
+## 6. Future Enhancements
+- Database integration (MySQL).
+- Improved administrator authentication.
+- Ticket status tracking.
+- Automated audit logging.
+- Customer feedback reports.
+
+## 7. Conclusion
+CSTS provides a simple, bilingual approach to customer support through ticket generation, persistent file storage, customer feedback, and administrator access. It demonstrates practical applications of file handling, input validation, authentication, and program control in C programming.
